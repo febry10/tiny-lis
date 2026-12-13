@@ -1,14 +1,12 @@
-import glob
-from bisect import bisect_left as bl
-from pathlib import Path
-Path("/output").mkdir(exist_ok=True)
-for p in glob.glob("/input/*.in"):
- d=list(map(int,open(p).read().split()));t=d[0];i=1;o=[]
- for _ in range(t):
-  n=d[i];i+=1;a=d[i:i+n];i+=n;T=[]
-  for x in a:
-   j=bl(T,x)
-   if j<len(T):T[j]=x
-   else:T.append(x)
-  o+=[str(len(T))]
- open(p.replace("/input/","/output/")[:-2]+"out","w").write("\n".join(o)+"\n")
+O=open
+from os import*
+from bisect import*
+makedirs('/output',exist_ok=1)
+for f in listdir('/input'):
+ s=map(int,O('/input/'+f).read().split());r=[]
+ for _ in range(next(s)):
+  n=next(s);T=[]
+  for _ in range(n):
+   x=next(s);j=bisect_left(T,x);T[j:j+1]=[x]
+  r+=[str(len(T))]
+ O('/output/'+f[:-2]+'out','w').write('\n'.join(r))
